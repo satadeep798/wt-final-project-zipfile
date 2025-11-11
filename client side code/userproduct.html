@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f2fff4, #eafaf2);
+  color: #222;
+  transition: background 0.5s, color 0.5s;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 128, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 35px;
+}
+
+.logo h2 {
+  color: #2e8b57;
+  font-weight: 700;
+}
+
+/* ===== Product Section ===== */
+.product-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 25px rgba(0, 128, 0, 0.1);
+  overflow: hidden;
+}
+
+.product-card {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  max-width: 900px;
+  padding: 40px;
+  animation: fadeInUp 1s ease;
+}
+
+.product-img img {
+  width: 300px;
+  transition: transform 0.6s;
+}
+
+.product-img img:hover {
+  transform: scale(1.1) rotate(-2deg);
+}
+
+.product-details h1 {
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.product-details h2 {
+  color: #2e8b57;
+  margin: 10px 0;
+  font-size: 1.6rem;
+}
+
+.product-details .available {
+  color: #2ecc71;
+}
+
+.btn-add {
+  background: #2e8b57;
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 5px 15px rgba(46, 139, 87, 0.3);
+}
+
+.btn-add:hover {
+  transform: translateY(-3px);
+  background: #249d5a;
+}
+
+/* ===== Recommended Section ===== */
+.recommendation {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.recommendation h2 {
+  margin-bottom: 40px;
+  font-weight: 700;
+  color: #1a422b;
+}
+
+.recommend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+.rec-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px;
+  width: 200px;
+  box-shadow: 0 4px 15px rgba(0, 128, 0, 0.1);
+  transition: all 0.4s ease;
+}
+
+.rec-card img {
+  width: 70px;
+  transition: transform 0.5s;
+}
+
+.rec-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 128, 0, 0.15);
+}
+
+.rec-card:hover img {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+.rec-card button {
+  background: #2e8b57;
+  border: none;
+  color: white;
+  border-radius: 10px;
+  padding: 6px 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.rec-card button:hover {
+  background: #249d5a;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+  0% {opacity: 0; transform: translateY(40px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== Dark Mode ===== */
+.dark {
+  background: linear-gradient(135deg, #121212, #1e1e1e);
+  color: #e2e2e2;
+}
+
+.dark .glass {
+  background: rgba(40, 40, 40, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .rec-card {
+  background: rgba(30, 30, 30, 0.9);
+  color: #fff;
+}
+
+.dark .navbar {
+  background: rgba(30, 30, 30, 0.6);
+}
+
+/* ===== Switch ===== */
+.switch {
+  width: 45px;
+  height: 24px;
+  background: #ccc;
+  display: block;
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.switch::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: 0.3s;
+}
+
+#darkSwitch:checked + .switch {
+  background: #2e8b57;
+}
+
+#darkSwitch:checked + .switch::after {
+  left: 23px;
+}
+
+  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EasyCart – Product Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/3081/3081840.png" alt="EasyCart logo">
+      <h2>EasyCart</h2>
+    </div>
+    <div class="theme-toggle">
+      <input type="checkbox" id="darkSwitch" />
+      <label for="darkSwitch" class="switch"></label>
+    </div>
+  </header>
+
+  <!-- Product Section -->
+  <section class="product-section">
+    <div class="product-card glass">
+      <div class="product-img">
+        <img src="https://www.bing.com/th/id/OIP.JJhRCdcbDVHgd7cCnaz0_gHaEo?w=270&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" alt="Tomatoes 1kg">
+      </div>
+      <div class="product-details">
+        <h1>Tomatoes (1 kg)</h1>
+        <h2>₹40</h2>
+        <p><strong>Stock:</strong> <span class="available">Available</span></p>
+        <p class="desc">
+          Fresh, ripe, and hand-picked farm tomatoes. Perfect for daily cooking and salads.
+        </p>
+        <button class="btn-add">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recommended Section -->
+  <section class="recommendation">
+    <h2>Recommended for You</h2>
+    <div class="recommend-grid">
+
+      <div class="rec-card">
+        <img src="https://th.bing.com/th/id/OIP.lZBiCBxsJWMRP-7US4fmVgHaHa?w=173&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Potatoes">
+        <h4>1kg Potatoes</h4>
+        <p>₹60</p>
+        <button>Add</button>
+      </div>
+
+      <div class="rec-card">
+        <img src="https://th.bing.com/th/id/OIP.ce7OK1ht-e0dXvuyxZKFAwHaLH?w=204&h=306&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Milk">
+        <h4>1LMilk</h4>
+        <p>₹55</p>
+        <button>Add</button>
+      </div>
+
+      <div class="rec-card">
+        <img src="https://th.bing.com/th/id/OIP.ayjO_vUliQuQpksxnRC3iwHaGF?w=268&h=220&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Paneer">
+        <h4>Garam msala</h4>
+        <p>₹40</p>
+        <button>Add</button>
+      </div>
+
+      <div class="rec-card">
+        <img src="https://th.bing.com/th/id/OIP.OhxBTvpG2XY5f_3Vr1inagHaHa?w=186&h=186&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Apples">
+        <h4>Hand Wash</h4>
+        <p>₹190</p>
+        <button>Add</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 EasyCart — All rights reserved.
+  </footer>
+
+  <script>
+    // Dark Mode Toggle
+    const switchBtn = document.getElementById('darkSwitch');
+    switchBtn.addEventListener('change', () => {
+      document.body.classList.toggle('dark');
+    });
+  </script>
+
+</body>
+</html>

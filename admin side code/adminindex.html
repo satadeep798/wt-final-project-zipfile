@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyCart Admin Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root {
+  --primary: #27ae60;
+  --secondary: #1e1e2f;
+  --bg-light: #f4f7f6;
+  --text-dark: #222;
+  --card-bg: #ffffff;
+  --shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+body {
+  background: var(--bg-light);
+  font-family: "Poppins", sans-serif;
+  transition: background 0.5s, color 0.5s;
+}
+
+.dark-mode {
+  --bg-light: #121212;
+  --card-bg: #1e1e2f;
+  --text-dark: #f4f4f4;
+  --shadow: 0 0 15px rgba(255,255,255,0.1);
+}
+
+.sidebar {
+  width: 250px;
+  position: fixed;
+  top: 0; left: 0; height: 100vh;
+  background: var(--primary);
+  color: white;
+  display: flex; flex-direction: column;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: 0.5s ease;
+}
+
+.sidebar h2 {
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  margin: 10px 0;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: rgba(255,255,255,0.15);
+  padding-left: 10px;
+  border-radius: 8px;
+}
+
+.main {
+  margin-left: 270px;
+  padding: 30px;
+  transition: 0.5s;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.toggle-theme {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.toggle-theme:hover {
+  background: #219150;
+}
+
+.card {
+  background: var(--card-bg);
+  border: none;
+  box-shadow: var(--shadow);
+  border-radius: 15px;
+  padding: 20px;
+  transition: transform 0.3s ease, background 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card h5 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.card p {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@media (max-width: 768px) {
+  .sidebar {width: 100%; height: auto; position: relative;}
+  .main {margin-left: 0;}
+}
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <h2>EasyCart</h2>
+  <a href="aadminindex.html">Dashboard</a>
+  <a href="adminorder.html">Orders</a>
+  <a href="adminproduct.html">Products</a>
+  <a href="admincart.html">Users</a>
+  <a href="adminreview.html">Reviewpage</a>
+  <a href="adminlogin.html">Sign out</a>
+</div>
+
+<div class="main">
+  <header>
+    <h1>Dashboard Overview</h1>
+    <button class="toggle-theme" id="themeToggle">🌙</button>
+  </header>
+
+  <div class="row g-4">
+    <div class="col-md-3 fade-in">
+      <div class="card text-center">
+        <h5>Total Orders</h5>
+        <p>1,230</p>
+      </div>
+    </div>
+    <div class="col-md-3 fade-in" style="animation-delay:0.1s">
+      <div class="card text-center">
+        <h5>Active Users</h5>
+        <p>320</p>
+      </div>
+    </div>
+    <div class="col-md-3 fade-in" style="animation-delay:0.2s">
+      <div class="card text-center">
+        <h5>Total Products</h5>
+        <p>145</p>
+      </div>
+    </div>
+    <div class="col-md-3 fade-in" style="animation-delay:0.3s">
+      <div class="card text-center">
+        <h5>Monthly Sales</h5>
+        <p>₹84,560</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-5 fade-in" style="animation-delay:0.4s">
+    <div class="card">
+      <h5>Recent Orders</h5>
+      <table class="table table-borderless mt-3 align-middle">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>User</th>
+            <th>Product</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#1001</td>
+            <td>Ramesh</td>
+            <td>Fresh Milk</td>
+            <td><span class="badge bg-success">Delivered</span></td>
+            <td>27 Oct 2025</td>
+          </tr>
+          <tr>
+            <td>#1002</td>
+            <td>Sneha</td>
+            <td>Organic Apples</td>
+            <td><span class="badge bg-warning text-dark">Pending</span></td>
+            <td>27 Oct 2025</td>
+          </tr>
+          <tr>
+            <td>#1003</td>
+            <td>Anil</td>
+            <td>Tomatoes</td>
+            <td><span class="badge bg-danger">Cancelled</span></td>
+            <td>26 Oct 2025</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Line Chart Section -->
+  <div class="mt-5 fade-in" style="animation-delay:0.5s">
+    <div class="card">
+      <h5>Sales Overview (Last 6 Months)</h5>
+      <canvas id="salesChart" height="120"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+const toggleBtn = document.getElementById('themeToggle');
+toggleBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark-mode');
+  toggleBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+});
+
+// Line Chart
+const ctx = document.getElementById('salesChart').getContext('2d');
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+    datasets: [{
+      label: 'Total Sales (₹)',
+      data: [15000, 18000, 14000, 22000, 20000, 24500],
+      borderColor: '#27ae60',
+      backgroundColor: 'rgba(39, 174, 96, 0.15)',
+      fill: true,
+      tension: 0.4,
+      pointBackgroundColor: '#27ae60',
+      pointRadius: 5
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: {
+        display: true,
+        labels: { color: getComputedStyle(document.body).getPropertyValue('--text-dark') }
+      }
+    },
+    scales: {
+      x: {
+        ticks: { color: getComputedStyle(document.body).getPropertyValue('--text-dark') }
+      },
+      y: {
+        ticks: { color: getComputedStyle(document.body).getPropertyValue('--text-dark') }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

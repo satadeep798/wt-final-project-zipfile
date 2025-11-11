@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyCart - Register</title>
+  <style>
+    /* General Theme */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #00b09b, #96c93d);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #fff;
+      width: 400px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    h2 {
+      color: #2d7a5d;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      font-weight: 500;
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      outline: none;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus,
+    .input-group textarea:focus {
+      border-color: #00b09b;
+      box-shadow: 0 0 5px rgba(0, 176, 155, 0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #00b09b;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #029e8c;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      text-align: left;
+      margin-top: -8px;
+      margin-bottom: 10px;
+    }
+
+    .login-link {
+      margin-top: 15px;
+    }
+
+    .login-link a {
+      color: #00b09b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Register to EasyCart</h2>
+    <form id="registerForm" onsubmit="return validateForm()">
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" id="fullname" placeholder="Enter your full name">
+        <div class="error" id="fullnameError"></div>
+      </div>
+
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter username">
+        <div class="error" id="usernameError"></div>
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter email address">
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <div class="error" id="passwordError"></div>
+      </div>
+
+      <div class="input-group">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm password">
+        <div class="error" id="confirmPasswordError"></div>
+      </div>
+
+      <div class="input-group">
+        <label>Phone Number</label>
+        <input type="text" id="phone" placeholder="Enter phone number">
+        <div class="error" id="phoneError"></div>
+      </div>
+
+      <div class="input-group">
+        <label>Gender</label>
+        <select id="gender">
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+        <div class="error" id="genderError"></div>
+      </div>
+
+      <div class="input-group">
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+        <div class="error" id="dobError"></div>
+      </div>
+
+      <div class="input-group">
+        <label>Address</label>
+        <textarea id="address" rows="3" placeholder="Enter your address"></textarea>
+        <div class="error" id="addressError"></div>
+      </div>
+
+      <button type="submit" class="btn">Register</button>
+
+      <div class="login-link">
+        Already have an account? <a href="userlogin.html">Login here</a>
+      </div>
+    </form>
+  </div>
+<script>
+function validateForm() {
+  let isValid = true;
+
+  // Get values
+  const fullname = document.getElementById("fullname").value.trim();
+  const username = document.getElementById("username").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const phone = document.getElementById("phone").value.trim();
+  const gender = document.getElementById("gender").value;
+  const dob = document.getElementById("dob").value;
+  const address = document.getElementById("address").value.trim();
+
+  // Clear old errors
+  document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+  // Email Pattern
+  const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+  // Password Pattern (min 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 special char)
+  const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+  // Phone Number Pattern
+  const phonePattern = /^[0-9]{10}$/;
+
+  // ✅ 1. All fields required
+  if (fullname === "") {
+    document.getElementById("fullnameError").textContent = "Full name is required.";
+    isValid = false;
+  }
+
+  if (username === "") {
+    document.getElementById("usernameError").textContent = "Username is required.";
+    isValid = false;
+  }
+
+  if (email === "") {
+    document.getElementById("emailError").textContent = "Email is required.";
+    isValid = false;
+  } 
+  // ✅ 1.3 Email Pattern
+  else if (!emailPattern.test(email)) {
+    document.getElementById("emailError").textContent = "Invalid email format.";
+    isValid = false;
+  }
+
+  if (password === "") {
+    document.getElementById("passwordError").textContent = "Password is required.";
+    isValid = false;
+  } 
+  // ✅ 1.2 Password Length & ✅ 1.4 Password Pattern
+  else if (password.length < 8) {
+    document.getElementById("passwordError").textContent = "Password must be at least 8 characters.";
+    isValid = false;
+  } else if (!passwordPattern.test(password)) {
+    document.getElementById("passwordError").textContent =
+      "Password must include uppercase, lowercase, number, and special character.";
+    isValid = false;
+  }
+
+  if (confirmPassword === "") {
+    document.getElementById("confirmPasswordError").textContent = "Please confirm your password.";
+    isValid = false;
+  } else if (confirmPassword !== password) {
+    document.getElementById("confirmPasswordError").textContent = "Passwords do not match.";
+    isValid = false;
+  }
+
+  if (phone === "") {
+    document.getElementById("phoneError").textContent = "Phone number is required.";
+    isValid = false;
+  } 
+  // ✅ 1.5 Phone Number Pattern
+  else if (!phonePattern.test(phone)) {
+    document.getElementById("phoneError").textContent = "Enter a valid 10-digit phone number.";
+    isValid = false;
+  }
+
+  if (gender === "") {
+    document.getElementById("genderError").textContent = "Please select your gender.";
+    isValid = false;
+  }
+
+  if (dob === "") {
+    document.getElementById("dobError").textContent = "Please select your date of birth.";
+    isValid = false;
+  }
+
+  if (address === "") {
+    document.getElementById("addressError").textContent = "Address is required.";
+    isValid = false;
+  }
+
+  // ✅ If all validations pass
+  if (isValid) {
+    alert("Registration Successful! Redirecting to login...");
+    window.location.href = "userlogin.html";
+  }
+
+  return false;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EasyCart — Checkout</title>
+
+  <style>
+    :root{
+      --bg:#f7fbf6;
+      --primary:#2f8f3f;
+      --muted:#6b7280;
+      --card-shadow: 0 10px 28px rgba(34,60,80,0.06);
+      --radius:12px;
+      --max-w:1100px;
+    }
+
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background:var(--bg);
+      color:#071127;
+      -webkit-font-smoothing:antialiased;
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+    }
+
+    .site-header{
+      background:linear-gradient(180deg, rgba(47,143,63,0.04), transparent);
+      padding:12px 18px;
+      position:sticky; top:0; z-index:30;
+      box-shadow:0 1px 0 rgba(15,23,42,0.02);
+    }
+    .container{max-width:var(--max-w);margin:0 auto;padding:0 18px}
+    .header-row{display:flex;align-items:center;justify-content:space-between;height:56px}
+    .brand{font-weight:700;color:var(--primary);display:flex;gap:8px;align-items:center}
+    .brand .logo{width:36px;height:36px;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-weight:800}
+
+    main{flex:1 0 auto;padding:22px 0}
+    h1{margin:0 0 8px 0}
+    .muted{color:var(--muted)}
+
+    .checkout{display:flex;gap:18px;align-items:flex-start}
+    .form-panel{flex:1;min-width:320px;background:#fff;padding:16px;border-radius:var(--radius);box-shadow:var(--card-shadow)}
+    .summary-panel{width:360px;background:#fff;padding:16px;border-radius:var(--radius);box-shadow:var(--card-shadow)}
+
+    label{display:block;font-size:0.9rem;color:var(--muted);margin-bottom:6px}
+    input, select, textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;font-size:0.97rem;box-sizing:border-box}
+    textarea{min-height:80px;resize:vertical}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+
+    .line{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .total{font-size:1.2rem;font-weight:800;color:var(--primary)}
+
+    .btn{background:var(--primary);color:white;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .btn.ghost{background:transparent;color:var(--primary);border:1px solid rgba(47,143,63,0.12)}
+
+    .table{width:100%;border-collapse:collapse;margin-top:12px}
+    .table td{padding:8px 0;border-bottom:1px dashed #f1f5f9;font-size:0.95rem}
+
+    .error{color:#ef4444;font-size:0.85rem;margin-top:6px;display:none}
+    .small{font-size:0.9rem;color:var(--muted)}
+
+    .back-link{display:inline-block;margin-bottom:12px;color:var(--muted);text-decoration:none}
+
+    @media (max-width:920px){ .checkout{flex-direction:column} .summary-panel{width:100%} }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-row">
+      <div class="brand">
+        <div class="logo">EC</div>
+        <div>EasyCart</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <a href="usercart.html" class="back-link">← Back to cart</a>
+    <a href="userindex.html" class="back-link">← Back to Home page</a>
+    <h1>Checkout</h1>
+    <div class="muted">Review your order, enter shipping details and payment information.</div>
+
+    <div class="checkout" style="margin-top:16px">
+      <!-- Shipping & payment form -->
+      <form id="checkoutForm" class="form-panel" novalidate>
+        <h3 style="margin-top:0">Shipping details</h3>
+
+        <label for="fullname">Full name</label>
+        <input id="fullname" name="fullname" required placeholder="Rahul Sharma">
+        <div id="fullnameErr" class="error" aria-live="polite">Name required</div>
+
+        <label for="phone" style="margin-top:10px">Phone</label>
+        <input id="phone" name="phone" required placeholder="98765 43210" inputmode="tel">
+        <div id="phoneErr" class="error" aria-live="polite">Enter a valid phone number</div>
+
+        <label for="address" style="margin-top:10px">Address</label>
+        <textarea id="address" name="address" required placeholder="House no, street, area, city, pincode"></textarea>
+        <div id="addressErr" class="error" aria-live="polite">Address required</div>
+
+        <div class="row" style="margin-top:10px">
+          <div class="col">
+            <label for="city">City</label>
+            <input id="city" name="city" required placeholder="Mumbai">
+            <div id="cityErr" class="error" aria-live="polite">City required</div>
+          </div>
+          <div style="width:140px">
+            <label for="pin">Pincode</label>
+            <input id="pin" name="pin" required placeholder="400001" inputmode="numeric">
+            <div id="pinErr" class="error" aria-live="polite">Pincode required</div>
+          </div>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #f1f5f9">
+
+        <h3 style="margin:0">Payment</h3>
+        <p class="small muted" style="margin:6px 0 12px 0">Enter test card details for demo. This page does not send data to a server.</p>
+
+        <label for="cardname">Name on card</label>
+        <input id="cardname" name="cardname" required placeholder="Rahul Sharma">
+        <div id="cardnameErr" class="error" aria-live="polite">Required</div>
+
+        <label for="cardnum" style="margin-top:10px">Card number</label>
+        <input id="cardnum" name="cardnum" required inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19">
+        <div id="cardnumErr" class="error" aria-live="polite">Enter a valid card number</div>
+
+        <div class="row" style="margin-top:10px">
+          <div class="col">
+            <label for="exp">Expiry (MM/YY)</label>
+            <input id="exp" name="exp" required placeholder="08/26" maxlength="5">
+            <div id="expErr" class="error" aria-live="polite">Invalid expiry</div>
+          </div>
+          <div style="width:140px">
+            <label for="cvv">CVV</label>
+            <input id="cvv" name="cvv" required placeholder="123" inputmode="numeric" maxlength="4">
+            <div id="cvvErr" class="error" aria-live="polite">Invalid CVV</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button type="submit" class="btn">Pay now</button>
+          <button type="button" class="btn ghost" id="saveForLater">Save for later</button>
+          <div id="payHint" class="small muted" style="margin-left:auto">Secure payment (demo)</div>
+        </div>
+      </form>
+
+      <!-- Order summary -->
+      <aside class="summary-panel" aria-labelledby="orderSummary">
+        <h3 id="orderSummary" style="margin-top:0">Order summary</h3>
+
+        <div id="itemsList" style="margin-top:8px">
+          <!-- items injected by JS -->
+        </div>
+
+        <table class="table" aria-hidden="false" style="margin-top:12px">
+          <tbody>
+            <tr><td class="small">Subtotal</td><td id="subtotalText" style="text-align:right">₹0</td></tr>
+            <tr><td class="small">Delivery</td><td id="deliveryText" style="text-align:right">₹0</td></tr>
+            <tr><td class="small">Taxes</td><td id="taxText" style="text-align:right">₹0</td></tr>
+            <tr><td class="small">Discount</td><td id="discountText" style="text-align:right">-₹0</td></tr>
+            <tr><td style="padding-top:8px"><strong>Total</strong></td><td style="text-align:right;padding-top:8px"><strong id="totalText">₹0</strong></td></tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:12px" class="small muted">By clicking Pay now you agree to EasyCart's <a href="#" style="color:var(--primary);text-decoration:none">terms</a>.</div>
+      </aside>
+    </div>
+  </main>
+
+  <footer style="text-align:center;padding:14px;color:var(--muted)">© EasyCart — demo</footer>
+
+  <script>
+    (function(){
+      const CART_KEY = 'easycart_demo_cart_v1'; // same key your cart page uses
+      const checkoutForm = document.getElementById('checkoutForm');
+
+      // helpers to parse cart safely
+      function getCart(){
+        try{
+          const raw = localStorage.getItem(CART_KEY);
+          if(!raw) return [];
+          const parsed = JSON.parse(raw);
+          if(!Array.isArray(parsed)) return [];
+          return parsed;
+        }catch(e){ console.error('cart parse error', e); return []; }
+      }
+
+      // compute subtotal in paise to avoid float issues
+      function computeSubtotal(cart){
+        let totalPaise = 0;
+        for(const item of cart){
+          const price = Number(item.price) || 0;
+          const qty = Number(item.qty) || 0;
+          totalPaise += Math.round(price * 100) * qty;
+        }
+        return totalPaise / 100;
+      }
+
+      function computeDelivery(subtotal){
+        return subtotal >= 500 ? 0 : 40; // demo rule
+      }
+
+      function computeTaxes(subtotal){
+        // simple 5% GST demo
+        return Math.round(subtotal * 0.05 * 100) / 100;
+      }
+
+      function computeDiscount(subtotal){
+        // demo: ₹50 off if subtotal > 1000
+        return subtotal > 1000 ? 50 : 0;
+      }
+
+      // render items and totals
+      function renderSummary(){
+        const itemsList = document.getElementById('itemsList');
+        const cart = getCart();
+        if(!cart.length){
+          itemsList.innerHTML = '<div class="small muted">Your cart is empty.</div>';
+          updateTotals(0,0,0,0);
+          return;
+        }
+        itemsList.innerHTML = cart.map(i=>`
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+            <img src="${i.img || 'https://via.placeholder.com/80x60?text=Prod'}" alt="${escapeHtml(i.name||'Item')}" style="width:64px;height:48px;object-fit:cover;border-radius:8px">
+            <div style="flex:1">
+              <div style="font-weight:700">${escapeHtml(i.name)}</div>
+              <div class="small muted">${escapeHtml(i.cat||'')}</div>
+            </div>
+            <div style="text-align:right">
+              <div>₹${(Number(i.price)||0).toFixed(2)}</div>
+              <div class="small muted">x ${Number(i.qty)||1}</div>
+            </div>
+          </div>
+        `).join('');
+
+        const subtotal = computeSubtotal(cart);
+        const delivery = computeDelivery(subtotal);
+        const taxes = computeTaxes(subtotal);
+        const discount = computeDiscount(subtotal);
+        const total = Math.round((subtotal + delivery + taxes - discount) * 100) / 100;
+
+        updateTotals(subtotal, delivery, taxes, discount, total);
+      }
+
+      function updateTotals(subtotal, delivery, taxes, discount, total){
+        document.getElementById('subtotalText').textContent = '₹' + (subtotal || 0).toFixed(2);
+        document.getElementById('deliveryText').textContent = '₹' + (delivery || 0).toFixed(2);
+        document.getElementById('taxText').textContent = '₹' + (taxes || 0).toFixed(2);
+        document.getElementById('discountText').textContent = '-₹' + (discount || 0).toFixed(2);
+        const tot = (typeof total !== 'undefined') ? total : (subtotal + delivery + taxes - discount);
+        document.getElementById('totalText').textContent = '₹' + (tot || 0).toFixed(2);
+      }
+
+      // simple validators
+      function isPhone(v){
+        // allow 10-digit Indian numbers (basic)
+        return /^\d{10}$/.test(v.replace(/\s+/g,''));
+      }
+      function isPincode(v){
+        return /^\d{6}$/.test(v.trim());
+      }
+      function isCardNumber(v){
+        // basic Luhn-friendly check: digits length 13-19
+        const digits = v.replace(/\s+/g,'');
+        return /^\d{13,19}$/.test(digits);
+      }
+      function isExpiry(v){
+        // MM/YY format and not expired
+        if(!/^\d{2}\/\d{2}$/.test(v)) return false;
+        const [m, y] = v.split('/').map(s=>parseInt(s,10));
+        if(m < 1 || m > 12) return false;
+        const now = new Date();
+        const thisMonth = now.getFullYear()%100 * 12 + (now.getMonth()+1);
+        const expMonth = y * 12 + m;
+        return expMonth >= thisMonth;
+      }
+      function isCVV(v){
+        return /^\d{3,4}$/.test(v);
+      }
+
+      // escape helper
+      function escapeHtml(str){
+        return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      }
+
+      // show simple toast
+      function showToast(msg, ms=1500){
+        const el = document.createElement('div');
+        el.textContent = msg;
+        Object.assign(el.style,{position:'fixed',right:'18px',bottom:'18px',background:'rgba(7,17,39,0.92)',color:'#fff',padding:'10px 12px',borderRadius:'8px',zIndex:9999});
+        document.body.appendChild(el);
+        setTimeout(()=> el.remove(), ms);
+      }
+
+      // clear cart after payment
+      function clearCart(){
+        localStorage.removeItem(CART_KEY);
+      }
+
+      // wire form submit
+      checkoutForm.addEventListener('submit', function(e){
+        e.preventDefault();
+
+        // hide all errors
+        ['fullnameErr','phoneErr','addressErr','cityErr','pinErr','cardnameErr','cardnumErr','expErr','cvvErr'].forEach(id=>{
+          const el = document.getElementById(id);
+          if(el) el.style.display = 'none';
+        });
+
+        // gather values
+        const fullname = document.getElementById('fullname').value.trim();
+        const phone = document.getElementById('phone').value.trim().replace(/\s+/g,'');
+        const address = document.getElementById('address').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const pin = document.getElementById('pin').value.trim();
+        const cardname = document.getElementById('cardname').value.trim();
+        const cardnum = document.getElementById('cardnum').value.trim();
+        const exp = document.getElementById('exp').value.trim();
+        const cvv = document.getElementById('cvv').value.trim();
+
+        let ok = true;
+        if(!fullname){ document.getElementById('fullnameErr').style.display='block'; ok=false; }
+        if(!isPhone(phone)){ document.getElementById('phoneErr').style.display='block'; ok=false; }
+        if(!address){ document.getElementById('addressErr').style.display='block'; ok=false; }
+        if(!city){ document.getElementById('cityErr').style.display='block'; ok=false; }
+        if(!isPincode(pin)){ document.getElementById('pinErr').style.display='block'; ok=false; }
+
+        if(!cardname){ document.getElementById('cardnameErr').style.display='block'; ok=false; }
+        if(!isCardNumber(cardnum)){ document.getElementById('cardnumErr').style.display='block'; ok=false; }
+        if(!isExpiry(exp)){ document.getElementById('expErr').style.display='block'; ok=false; }
+        if(!isCVV(cvv)){ document.getElementById('cvvErr').style.display='block'; ok=false; }
+
+        const cart = getCart();
+        if(!cart.length){ showToast('Your cart is empty'); ok=false; }
+
+        if(!ok) return;
+
+        // simulate payment processing
+        showToast('Processing payment...');
+        // lightweight fake processing + generate order id
+        setTimeout(()=> {
+          // create simple order id
+          const orderId = 'EC' + Date.now().toString().slice(-6);
+          // In real app: create order on server, charge payment gateway and get confirmation
+          clearCart();
+          showToast('Payment successful — order ' + orderId, 2200);
+          // redirect to order success page or home
+          setTimeout(()=> {
+            // send to a success or home page; here we use home
+            window.location.href = 'user/home.html';
+          }, 1200);
+        }, 1200);
+      });
+
+      // Save for later button: persist shipping info to sessionStorage as draft
+      document.getElementById('saveForLater').addEventListener('click', function(){
+        const draft = {
+          fullname: document.getElementById('fullname').value,
+          phone: document.getElementById('phone').value,
+          address: document.getElementById('address').value,
+          city: document.getElementById('city').value,
+          pin: document.getElementById('pin').value
+        };
+        sessionStorage.setItem('easycart_checkout_draft', JSON.stringify(draft));
+        showToast('Saved shipping info (draft)');
+      });
+
+      // Prefill form from draft if exists
+      function prefillDraft(){
+        try{
+          const raw = sessionStorage.getItem('easycart_checkout_draft');
+          if(!raw) return;
+          const d = JSON.parse(raw);
+          if(d.fullname) document.getElementById('fullname').value = d.fullname;
+          if(d.phone) document.getElementById('phone').value = d.phone;
+          if(d.address) document.getElementById('address').value = d.address;
+          if(d.city) document.getElementById('city').value = d.city;
+          if(d.pin) document.getElementById('pin').value = d.pin;
+        }catch(e){/* ignore */ }
+      }
+
+      // initial render
+      document.addEventListener('DOMContentLoaded', function(){
+        renderSummary();
+        prefillDraft();
+      });
+
+      // renderSummary exposed for convenience
+      function renderSummary(){
+        // update item list + totals
+        const cart = getCart();
+        const itemsList = document.getElementById('itemsList');
+        if(!cart.length){
+          itemsList.innerHTML = '<div class="small muted">No items — go back to cart.</div>';
+          updateTotals(0,0,0,0,0);
+          return;
+        }
+        itemsList.innerHTML = cart.map(i=>`
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+            <img src="${i.img || 'https://via.placeholder.com/80x60?text=Prod'}" alt="${escapeHtml(i.name||'Item')}" style="width:64px;height:48px;object-fit:cover;border-radius:8px">
+            <div style="flex:1">
+              <div style="font-weight:700">${escapeHtml(i.name)}</div>
+              <div class="small muted">${escapeHtml(i.cat||'')}</div>
+            </div>
+            <div style="text-align:right">
+              <div>₹${(Number(i.price)||0).toFixed(2)}</div>
+              <div class="small muted">x ${Number(i.qty)||1}</div>
+            </div>
+          </div>
+        `).join('');
+
+        const subtotal = computeSubtotal(cart);
+        const delivery = computeDelivery(subtotal);
+        const taxes = computeTaxes(subtotal);
+        const discount = computeDiscount(subtotal);
+        const total = Math.round((subtotal + delivery + taxes - discount) * 100) / 100;
+        updateTotals(subtotal, delivery, taxes, discount, total);
+      }
+
+    })();
+  </script>
+</body>
+</html>

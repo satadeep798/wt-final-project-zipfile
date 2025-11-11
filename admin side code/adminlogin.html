@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EasyCart — Admin Login</title>
+
+  <style>
+    :root{
+      --bg:#f3fbf4;
+      --primary:#2f8f3f;
+      --accent:#ff8a00;
+      --muted:#6b7280;
+      --card-shadow: 0 12px 34px rgba(2,6,23,0.06);
+      --radius:12px;
+      --max-w:420px;
+    }
+
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg, #f7fff8 0%, var(--bg) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#071127;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--max-w);
+      background:#fff;
+      border-radius:var(--radius);
+      box-shadow:var(--card-shadow);
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      animation:popIn .28s ease both;
+    }
+
+    .header-row{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(180deg,var(--primary),#1f6f33);
+      display:inline-flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:800;font-size:14px;
+      box-shadow:0 6px 18px rgba(47,143,63,0.12);
+    }
+    .title{font-size:1.05rem;font-weight:700;color:var(--primary)}
+    .subtitle{color:var(--muted);font-size:0.92rem;margin-top:2px}
+
+    h1{margin:6px 0 0 0;font-size:1.15rem}
+    p.lead{margin:0;color:var(--muted);font-size:0.95rem}
+
+    form{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+    label{font-size:0.85rem;color:var(--muted);display:block;margin-bottom:6px}
+    input[type="text"], input[type="password"]{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6e9ef;
+      font-size:0.98rem;
+      outline:none;
+      transition:border .12s, box-shadow .12s;
+    }
+    input:focus{border-color:var(--primary);box-shadow:0 8px 22px rgba(47,143,63,0.06)}
+    .error{color:#ef4444;font-size:0.82rem;margin-top:6px;display:none}
+    .small{font-size:0.88rem;color:var(--muted)}
+    .actions{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:6px}
+    .btn{
+      background:var(--primary);
+      color:white;
+      padding:10px 14px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .btn.secondary{background:transparent;color:var(--primary);border:1px solid rgba(47,143,63,0.12)}
+    .misc{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .link{color:var(--primary);text-decoration:none;font-weight:600;font-size:0.92rem}
+    .pwwrap{position:relative}
+    .pw-toggle{
+      position:absolute;right:8px;top:50%;transform:translateY(-50%);
+      background:transparent;border:none;color:var(--muted);
+      cursor:pointer;padding:6px;border-radius:6px;font-size:0.9rem;
+    }
+    .admin-note{
+      background:#fff8ea;padding:10px;border-radius:8px;
+      border-left:4px solid var(--accent);
+      font-size:0.92rem;color:#744000;
+    }
+    @keyframes popIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @media (max-width:420px){.card{margin:18px}}
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="admin-login-heading">
+    <div class="header-row">
+      <div class="logo">AD</div>
+      <div>
+        <div class="title">EasyCart — Admin</div>
+        <div class="subtitle">Secure administration console</div>
+      </div>
+    </div>
+
+    <header>
+      <h1 id="admin-login-heading">Admin sign in</h1>
+      <p class="lead">Use your admin credentials to access the dashboard.</p>
+    </header>
+
+    <div class="admin-note">
+      Demo mode — replace this client logic with secure server authentication.
+    </div>
+
+    <form id="adminForm" novalidate>
+      <div>
+        <label for="adminUser">Username</label>
+        <input id="adminUser" name="username" type="text" placeholder="admin@example.com" required />
+        <div id="userError" class="error">Username required</div>
+      </div>
+
+      <div>
+        <label for="adminPass">Password</label>
+        <div class="pwwrap">
+          <input id="adminPass" name="password" type="password" placeholder="••••••••" required minlength="4" />
+          <button type="button" id="togglePw" class="pw-toggle">Show</button>
+        </div>
+        <div id="passError" class="error">Password required</div>
+      </div>
+
+      <div class="misc">
+        <label style="display:flex;align-items:center;gap:8px">
+          <input id="keep" type="checkbox" /> 
+          <span class="small">Keep me signed in</span>
+        </label>
+        <a class="link" href="#">Forgot?</a>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">Sign in</button>
+        <button class="btn secondary" type="button" id="demoBtn">Demo</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    (function(){
+      const form = document.getElementById('adminForm');
+      const user = document.getElementById('adminUser');
+      const pass = document.getElementById('adminPass');
+      const userErr = document.getElementById('userError');
+      const passErr = document.getElementById('passError');
+      const toggle = document.getElementById('togglePw');
+      const demoBtn = document.getElementById('demoBtn');
+
+      function show(el, msg){ el.textContent = msg; el.style.display = 'block'; }
+      function hide(el){ el.style.display = 'none'; }
+
+      toggle.addEventListener('click', () => {
+        if(pass.type === 'password'){
+          pass.type = 'text'; toggle.textContent = 'Hide';
+        } else {
+          pass.type = 'password'; toggle.textContent = 'Show';
+        }
+      });
+
+      demoBtn.addEventListener('click', () => {
+        user.value = 'admin@easycart.test';
+        pass.value = 'admin123';
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        hide(userErr); hide(passErr);
+        let ok = true;
+
+        if(!user.value.trim()){ show(userErr, 'Username is required.'); ok = false; }
+        if(!pass.value.trim()){ show(passErr, 'Password is required.'); ok = false; }
+        else if(pass.value.length < 4){ show(passErr, 'Password must be at least 4 characters.'); ok = false; }
+
+        if(!ok) return;
+
+        // ✅ DEMO SUCCESS FLOW — redirect to adminindex.html
+        showToast('Signing in...');
+        setTimeout(() => {
+          if(document.getElementById('keep').checked)
+            localStorage.setItem('easycart_admin_demo','true');
+          location.href = 'adminindex.html'; // <-- Redirect target updated
+        }, 700);
+      });
+      function showToast(msg){
+        const el = document.createElement('div');
+        el.textContent = msg;
+        Object.assign(el.style, {
+          position:'fixed', right:'18px', bottom:'18px',
+          background:'rgba(7,17,39,0.92)', color:'#fff',
+          padding:'10px 12px', borderRadius:'8px',
+          zIndex:9999, fontSize:'0.95rem'
+        });
+        document.body.appendChild(el);
+        setTimeout(()=> el.remove(), 1800);
+      }
+    })();
+  </script>
+</body>
+</html>

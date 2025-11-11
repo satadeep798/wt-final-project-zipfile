@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EasyCart — Your Cart</title>
+  <style>
+    :root{
+      --bg:#f7fbf6;
+      --primary:#2f8f3f;
+      --accent:#ff8a00;
+      --muted:#6b7280;
+      --card-shadow:0 10px 28px rgba(34,60,80,0.06);
+      --soft-shadow:0 6px 18px rgba(34,60,80,0.05);
+      --radius:12px;
+      --max-w:1100px;
+    }
+
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background:linear-gradient(180deg,#f8fff7 0%, var(--bg) 100%);
+      color:#071127;
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .site-header{
+      background:linear-gradient(180deg, rgba(47,143,63,0.04), transparent);
+      padding:12px 18px;
+      box-shadow:0 1px 0 rgba(15,23,42,0.02);
+      position:sticky; top:0; z-index:30;
+    }
+    .container{max-width:var(--max-w);margin:0 auto;padding:0 18px;}
+    .header-row{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;}
+    .brand{font-weight:700;color:var(--primary);display:flex;gap:8px;align-items:center;}
+    .brand .logo{width:36px;height:36px;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-weight:800;}
+
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px;}
+
+    main{flex:1 0 auto;padding:22px 0;}
+    .layout{display:flex;gap:20px;align-items:flex-start;}
+    .cart-list{flex:1;min-width:300px;}
+    .panel{background:#fff;border-radius:var(--radius);box-shadow:var(--card-shadow);padding:14px;}
+    h1{margin:0 0 8px 0;display:flex;align-items:center;gap:10px;}
+    .muted{color:var(--muted)}
+
+    .table{width:100%;border-collapse:collapse;margin-top:12px;}
+    .table thead th{text-align:left;color:var(--muted);padding:10px 12px;font-weight:600;}
+    .table tbody td{padding:12px;border-top:1px solid #f1f5f9;vertical-align:middle}
+    .product-cell{display:flex;gap:12px;align-items:center;}
+    .prod-thumb{width:84px;height:64px;object-fit:cover;border-radius:8px;}
+
+    .qty-input{width:72px;padding:8px;border-radius:8px;border:1px solid #e6e9ef;text-align:center}
+    .remove-btn{background:transparent;border:0;color:#ef4444;cursor:pointer;font-weight:700}
+
+    .summary{width:320px;display:flex;flex-direction:column;gap:12px;}
+    .summary .box{background:#fff;padding:14px;border-radius:10px;box-shadow:var(--card-shadow)}
+    .line{display:flex;justify-content:space-between;gap:10px;align-items:center;}
+    .total{font-size:1.25rem;font-weight:800;color:var(--primary)}
+
+    .actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .btn{background:var(--primary);color:white;padding:10px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .btn.ghost{background:transparent;color:var(--primary);border:1px solid rgba(47,143,63,0.12)}
+
+    footer{text-align:center;padding:14px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-row">
+      <div class="brand" aria-label="EasyCart home">
+        <div class="logo" aria-hidden="true">EC</div>
+        <div>EasyCart</div>
+      </div>
+      <nav aria-label="Primary navigation">
+        <a href="userindex.html">Shop</a>
+        <a href="user/login.html">Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <h1>Your Cart <small class="muted" id="cartCountText" aria-live="polite"></small></h1>
+
+    <div class="layout" id="layoutRoot">
+      <section class="cart-list panel" aria-label="Cart items" id="cartPanel">
+        <div id="cartContent"></div>
+      </section>
+
+      <aside class="summary" aria-label="Order summary">
+        <div class="box">
+          <div class="line"><div class="muted">Subtotal</div><div id="subtotalText">₹0</div></div>
+          <div class="line"><div class="muted">Delivery</div><div id="deliveryText">₹0</div></div>
+          <hr style="border:none;border-top:1px solid #f1f5f9;margin:12px 0">
+          <div class="line"><div class="total">Total</div><div id="totalText" class="total">₹0</div></div>
+
+          <div class="actions" style="margin-top:14px">
+            <button class="btn" id="checkoutBtn">Proceed to Payment</button>
+            <button class="btn ghost" id="clearBtn">Clear cart</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>© EasyCart — demo</footer>
+
+  <script>
+    const CART_KEY = 'easycart_demo_cart_v1';
+
+    // Preload some products automatically for screenshot/demo
+    const demoProducts = [
+      {
+        id: "p101",
+        name: "Milk 1L",
+        price: 62,
+        qty: 2,
+        img: "https://th.bing.com/th/id/OIP.ce7OK1ht-e0dXvuyxZKFAwHaLH?w=204&h=306&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+        cat: "Dairy"
+      },
+      {
+        id: "p202",
+        name: "Fresh Tomatoes (1kg)",
+        price: 45,
+        qty: 1,
+        img: "https://www.bing.com/th/id/OIP.JJhRCdcbDVHgd7cCnaz0_gHaEo?w=270&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2",
+        cat: "Vegetables"
+      },
+      {
+        id: "p303",
+        name: "Atta 5kg",
+        price: 235,
+        qty: 1,
+        img: "https://www.bing.com/th/id/OIP.BdGb7dVLbXp9tRDmH62HoAHaHa?w=223&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2",
+        cat: "Groceries"
+      }
+    ];
+    localStorage.setItem(CART_KEY, JSON.stringify(demoProducts));
+
+    function getCart(){
+      try{
+        const raw = localStorage.getItem(CART_KEY);
+        if(!raw) return [];
+        const parsed = JSON.parse(raw);
+        if(!Array.isArray(parsed)) return [];
+        return parsed;
+      }catch(e){return [];}
+    }
+
+    function computeSubtotal(cart){
+      let totalPaise = 0;
+      for(const item of cart){
+        const priceRupees = Number(item.price) || 0;
+        const qty = Number(item.qty) || 0;
+        const p = Math.round(priceRupees * 100);
+        totalPaise += p * qty;
+      }
+      return (totalPaise / 100);
+    }
+
+    function computeDelivery(subtotal){
+      return subtotal >= 500 ? 0 : 40;
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderCart(){
+      const cart = getCart();
+      const content = document.getElementById('cartContent');
+      const cartCountText = document.getElementById('cartCountText');
+
+      const rows = cart.map(item => {
+        const name = String(item.name || 'Item');
+        const id = String(item.id || '');
+        const price = Number(item.price) || 0;
+        const qty = Number(item.qty) || 1;
+        const lineTotal = (price * qty).toFixed(2);
+        return `
+          <table class="table" data-item-id="${id}">
+            <thead>
+              <tr>
+                <th style="width:46%">Product</th>
+                <th style="width:18%">Price</th>
+                <th style="width:18%">Qty</th>
+                <th style="width:18%">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="product-cell">
+                    <img class="prod-thumb" src="${item.img}" alt="${escapeHtml(name)}" />
+                    <div>
+                      <div style="font-weight:700">${escapeHtml(name)}</div>
+                      <div class="muted" style="margin-top:6px">${escapeHtml(item.cat || '')}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>₹${price.toFixed(2)}</td>
+                <td>
+                  <input type="number" class="qty-input" min="1" value="${qty}" data-id="${id}" />
+                </td>
+                <td>₹<span class="line-total">${lineTotal}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        `;
+      }).join('<div style="height:12px"></div>');
+
+      content.innerHTML = rows;
+
+      const subtotal = computeSubtotal(cart);
+      const delivery = computeDelivery(subtotal);
+      const total = subtotal + delivery;
+
+      document.getElementById('subtotalText').textContent = '₹' + subtotal.toFixed(2);
+      document.getElementById('deliveryText').textContent = '₹' + delivery.toFixed(2);
+      document.getElementById('totalText').textContent = '₹' + total.toFixed(2);
+
+      const count = cart.reduce((s,i)=>s + (Number(i.qty)||0), 0);
+      cartCountText.textContent = `(${count})`;
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCart);
+  </script>
+</body>
+</html>
